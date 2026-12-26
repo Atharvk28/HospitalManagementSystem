@@ -6,11 +6,11 @@ import java.sql.SQLException;
 
 public class JDBC_Connection {
 	 
-	private static final String URL = "jdbc:mysql://localhost:3307/companydb";
+	private static final String URL = "jdbc:mysql://localhost:3307/hospital";
 
 	private static final String USERNAME = "root";
 
-	private static final String PASSWORD = "root";
+	private static final String PASSWORD = "MyNewPassword123";
 
 	// Establish database connection
 	public static Connection getConnection() throws SQLException {
