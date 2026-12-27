@@ -6,7 +6,7 @@ public class Patient {
 	private String patient_Name;
 	private int age;
 	private String gender;
-	private long mobile_No;
+	private String mobile_No;
 	private String address;
 	
 //	patient id
@@ -46,11 +46,11 @@ public class Patient {
 	}
 	
 //	patient mobile No
-	public long getMobile_No() {
+	public String getMobile_No() {
 		return mobile_No;
 	}
 	
-	public void setMobile_No(long mobile_No) {
+	public void setMobile_No(String mobile_No) {
 		this.mobile_No = mobile_No;
 	}
 	
