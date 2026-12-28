@@ -30,7 +30,13 @@ public class CreatePatient extends HttpServlet {
 		String contactNo = request.getParameter("phone");
 		String address = request.getParameter("address");
 		
+		patient.setPatient_Name(name);
+		patient.setAge(age);
+		patient.setGender(gender);
+		patient.setContact_No(contactNo);
+		patient.setAddress(address);
 		
+		patientdao.savePatient(patient);
 		
 		
 	}
