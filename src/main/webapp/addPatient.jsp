@@ -1,3 +1,4 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +22,15 @@
             padding: 28px;
         }
         h1 { margin: 0 0 18px; font-size: 1.45rem; }
+        .alert {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
         .grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -59,7 +69,17 @@
 <body>
     <div class="card">
         <h1>Add Patient</h1>
-        <form action="CreatePatient" method="post">
+
+        <%
+            String error = request.getParameter("error");
+            if (error != null && !error.isBlank()) {
+        %>
+            <div class="alert"><%= error %></div>
+        <%
+            }
+        %>
+
+        <form action="<%= request.getContextPath() %>/CreatePatient" method="post" accept-charset="UTF-8">
             <input type="hidden" name="action" value="insert">
             <div class="grid">
                 <div class="field">
@@ -87,10 +107,9 @@
                     <label for="address">Address *</label>
                     <input type="text" id="address" name="address" required>
                 </div>
-                
             </div>
             <div class="actions">
-                <a class="btn" href="index.jsp">Home</a>
+                <a class="btn" href="<%= request.getContextPath() %>/index.jsp">Home</a>
                 <button type="submit">Save Patient</button>
             </div>
         </form>

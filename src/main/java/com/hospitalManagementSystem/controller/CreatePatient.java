@@ -36,7 +36,10 @@ public class CreatePatient extends HttpServlet {
 		patient.setContact_No(contactNo);
 		patient.setAddress(address);
 		
-		patientdao.savePatient(patient);
+		boolean isSaved = patientdao.savePatient(patient);
+		
+		String sucessful = "Patient saved sucessfully!";
+		String unSuccessful = "Patient not Saved!";
 		
 		
 	}

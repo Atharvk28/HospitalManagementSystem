@@ -17,11 +17,11 @@ public class UpdatePatient extends HttpServlet {
    
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-	}
-
-	
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		int patient_id = Integer.parseInt( request.getParameter("patient_id"));
+		
 		
 	}
+
+
 
 }
