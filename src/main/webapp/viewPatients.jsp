@@ -1,16 +1,15 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-    <%@ page imoprt=" java.sql.Connection;" %>
-	<%@	page import=" java.sql.PreparedStatement;" %>
-		import java.sql.ResultSet;
-		import java.sql.SQLException;
-		import java.util.ArrayList;
-		import java.util.List;"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="java.sql.PreparedStatement" %>
+<%@ page import="java.sql.ResultSet" %>	
+<%@ page import="com.hospitalManagementSystem.config.JDBC_Connection" %>
+
+	
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>view patients</title>
 
  <style>
         body {
@@ -100,34 +99,18 @@
             </tr>
         </thead>
 
-        <tbody>
+       <tbody>
+    <%
+        final String QUERY = "SELECT * FROM patients";
+        boolean hasRecords = false;
 
-            <%
-          	
-        		final String QUERY = "SELECT * FROM patients";
-        		
+        try (Connection con = JDBC_Connection.getConnection();
+             PreparedStatement ps = con.prepareStatement(QUERY);
+             ResultSet rs = ps.executeQuery()) {
 
-        		try(Connection con = JDBC_Connection.getConnection();
-        				PreparedStatement ps = con.prepareStatement(QUERY)){
-        			
-
-        			ResultSet rs = ps.getResultSet();
-        			
-        			}
-        		}catch(Exception e) {
-        				System.out.print("displayPatient : " + e.getMessage());
-        			}
-        		
-        	
-
-            %>
-
-            <% 
-
-            
-                while(rs.next()) {
-            %>
-
+            while (rs.next()) {
+                hasRecords = true;
+    %>
                 <tr>
                     <td><%= rs.getInt("id") %></td>
                     <td><%= rs.getString("name") %></td>
@@ -136,23 +119,22 @@
                     <td><%= rs.getString("contactNo") %></td>
                     <td><%= rs.getString("address") %></td>
                 </tr>
+    <%
+            }
+        } catch (Exception e) {
+            System.out.println("displayPatient : " + e.getMessage());
+        }
 
-            <%
-                }
-            %>
-
-            
-
-            <%
-                if(rs == null)
-                {
-            %> 	
-                	
-              <h3>No patient recordsfound.</h3>
-              
-               <% }  %>
-
-        </tbody>
+        if (!hasRecords) {
+    %>
+            <tr>
+                <td colspan="6" class="no-data">No patient records found.</td>
+            </tr>
+    <%
+        }
+    %>
+</tbody>
+       
 
     </table>
 

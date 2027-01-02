@@ -254,7 +254,7 @@
     <nav>
         <a href="<%= request.getContextPath() %>/index.jsp">Home</a>
         <a href="<%= request.getContextPath() %>/addPatient.jsp">Add Patient</a>
-        <a href="<%= request.getContextPath() %>/PatientServlet?action=list">View Patients</a>
+        <a href="<%= request.getContextPath() %>/viewPatients.jsp">View Patients</a>
         <a href="<%= request.getContextPath() %>/AppointmentServlet?action=list">Appointments</a>
     </nav>
 </header>
@@ -284,7 +284,7 @@
             <span class="card-cta">Open Insert Form &rarr;</span>
         </a>
 
-        <a class="card" href="<%= request.getContextPath() %>/PatientServlet?action=list">
+        <a class="card" href="<%= request.getContextPath() %>/viewPatients.jsp">
             <div>
                 <span class="tag read">Read</span>
                 <h2>View All Patients</h2>
