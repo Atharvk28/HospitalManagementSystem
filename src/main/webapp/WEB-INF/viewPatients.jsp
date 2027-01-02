@@ -1,5 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+    <%@ page imoprt=" java.sql.Connection;" %>
+	<%@	page import=" java.sql.PreparedStatement;" %>
+		import java.sql.ResultSet;
+		import java.sql.SQLException;
+		import java.util.ArrayList;
+		import java.util.List;"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -96,22 +102,29 @@
 
         <tbody>
 
-            <%-- 
-                JAVA CODE TO ADD HERE:
+            <%
+          	
+        		final String QUERY = "SELECT * FROM patients";
+        		
 
-                1. Get the database connection using JDBC.
-                2. Create a SQL query:
-                   SELECT * FROM patient;
-                3. Create a PreparedStatement.
-                4. Execute the query using executeQuery().
-                5. Store the result in a ResultSet.
-                6. Use while(rs.next()) to fetch each patient record.
-                7. Display each patient's details inside a table row.
-            --%>
+        		try(Connection con = JDBC_Connection.getConnection();
+        				PreparedStatement ps = con.prepareStatement(QUERY)){
+        			
 
-            <%-- Example structure for displaying patient records:
+        			ResultSet rs = ps.getResultSet();
+        			
+        			}
+        		}catch(Exception e) {
+        				System.out.print("displayPatient : " + e.getMessage());
+        			}
+        		
+        	
+
+            %>
 
             <% 
+
+            
                 while(rs.next()) {
             %>
 
@@ -120,7 +133,7 @@
                     <td><%= rs.getString("name") %></td>
                     <td><%= rs.getInt("age") %></td>
                     <td><%= rs.getString("gender") %></td>
-                    <td><%= rs.getString("contact_no") %></td>
+                    <td><%= rs.getString("contactNo") %></td>
                     <td><%= rs.getString("address") %></td>
                 </tr>
 
@@ -128,20 +141,22 @@
                 }
             %>
 
-            --%>
+            
 
-            <%-- 
-                IF NO RECORDS ARE AVAILABLE:
-
-                Display a message:
-                "No patient records found."
-            --%>
+            <%
+                if(rs == null)
+                {
+            %> 	
+                	
+              <h3>No patient recordsfound.</h3>
+              
+               <% }  %>
 
         </tbody>
 
     </table>
 
-    <%-- Add your dashboard or home page URL in href below --%>
+    
     <a href="index.jsp" class="back-btn">Back to Home</a>
 
 </div>

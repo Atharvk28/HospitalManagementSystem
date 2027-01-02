@@ -39,39 +39,7 @@ public class PatientDao {
 
 
 //	Display all patients from database
-	public List<Patient> displayPatient(int pageSize, int offset){
-		
-		final String QUERY = "SELECT  FROM patients LIMIT ? OFFSET ?";
-		
-		List<Patient> patients = new ArrayList<>();
-		
-		try(Connection con = JDBC_Connection.getConnection();
-				PreparedStatement ps = con.prepareStatement(QUERY)){
-			
-			ps.setInt(1, pageSize);
-			ps.setInt(2, offset);
-			
-			ResultSet rs = ps.getResultSet();
-			
-			while(rs.next()) {
-				Patient patient = new Patient();
-				
-				patient.setPatient_Id(rs.getInt("id"));
-				patient.setPatient_Name(rs.getString("name"));
-				patient.setAge(rs.getInt("age"));
-				patient.setGender(rs.getString("gender"));
-				patient.setContact_No(rs.getString("contactNO"));
-				patient.setAddress(rs.getString("address"));
-				
-				patients.add(patient);	
-			}
-		}catch(Exception e) {
-				System.out.print("displayPatient : " + e.getMessage());
-			}
-		
-		return patients;
-	}
-
+	
 //	Find patient by id
 	public Patient findById(int patient_id) {
 		
