@@ -19,6 +19,7 @@ public class CreatePatient extends HttpServlet {
        
    
 	Patient patient = new Patient();
+	boolean isSaved = false;
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
@@ -36,12 +37,16 @@ public class CreatePatient extends HttpServlet {
 		patient.setContact_No(contactNo);
 		patient.setAddress(address);
 		
-		boolean isSaved = patientdao.savePatient(patient);
+		 isSaved = patientdao.savePatient(patient);
 		
-		String sucessful = "Patient saved sucessfully!";
-		String unSuccessful = "Patient not Saved!";
 		
 		
 	}
+	
+	protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
+		
+		
+	}
+	
 
 }

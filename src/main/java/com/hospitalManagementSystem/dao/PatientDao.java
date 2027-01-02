@@ -3,6 +3,7 @@ package com.hospitalManagementSystem.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,10 +15,10 @@ public class PatientDao {
 //	Insert Patient into database
 	public boolean savePatient(Patient patient) {
 		
-		String query= "INSERT INTO patients(name, age, gender, contactNo, address) VALUES (?, ?, ?, ?, ?)";
+		final String QUERY = "INSERT INTO patients(name, age, gender, contactNo, address) VALUES (?, ?, ?, ?, ?)";
 		
 		try(Connection con = JDBC_Connection.getConnection();
-				PreparedStatement ps = con.prepareStatement(query)){
+				PreparedStatement ps = con.prepareStatement(QUERY)){
 			
 			ps.setString(1, patient.getPatient_Name());
 			ps.setInt(2, patient.getAge());
@@ -40,12 +41,12 @@ public class PatientDao {
 //	Display all patients from database
 	public List<Patient> displayPatient(int pageSize, int offset){
 		
-		String query = "SELECT  FROM patients LIMIT ? OFFSET ?";
+		final String QUERY = "SELECT  FROM patients LIMIT ? OFFSET ?";
 		
 		List<Patient> patients = new ArrayList<>();
 		
 		try(Connection con = JDBC_Connection.getConnection();
-				PreparedStatement ps = con.prepareStatement(query);){
+				PreparedStatement ps = con.prepareStatement(QUERY)){
 			
 			ps.setInt(1, pageSize);
 			ps.setInt(2, offset);
@@ -58,7 +59,7 @@ public class PatientDao {
 				patient.setPatient_Id(rs.getInt("id"));
 				patient.setPatient_Name(rs.getString("name"));
 				patient.setAge(rs.getInt("age"));
-				patient.setGender(rs.getString("genderz"));
+				patient.setGender(rs.getString("gender"));
 				patient.setContact_No(rs.getString("contactNO"));
 				patient.setAddress(rs.getString("address"));
 				
@@ -67,9 +68,38 @@ public class PatientDao {
 		}catch(Exception e) {
 				System.out.print("displayPatient : " + e.getMessage());
 			}
-		return null;
+		
+		return patients;
 	}
 
+//	Find patient by id
+	public Patient findById(int patient_id) {
+		
+		final String QUERY = "SELECT * FROM patients WHERE id = ? ";
+		
+		Patient patient = new Patient();
+		
+		try(Connection con = JDBC_Connection.getConnection();
+				PreparedStatement ps = con.prepareStatement(QUERY)){
+			
+			ResultSet rs = ps.getResultSet();
+			
+			while(rs.next()) {
+				patient.setPatient_Id(rs.getInt("id"));
+				patient.setPatient_Name(rs.getString("name"));
+				patient.setAge(rs.getInt("age"));
+				patient.setGender(rs.getString("gender"));
+				patient.setContact_No(rs.getString("contactNo"));
+				patient.setAddress(rs.getString("address"));
+			}
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return patient;
+	}
 
 
 }
